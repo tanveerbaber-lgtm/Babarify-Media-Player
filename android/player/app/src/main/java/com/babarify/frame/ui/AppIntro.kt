@@ -101,10 +101,9 @@ object AppIntro {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(24), 0, dp(24), 0)
         }
-        val corner = ICON_DP * 0.22f * density
+        // The icon is a round coin (0.12 branding): its outline, shadow and shine follow the circle.
         val roundCorners = object : ViewOutlineProvider() {
-            override fun getOutline(view: View, outline: Outline) =
-                outline.setRoundRect(0, 0, view.width, view.height, corner)
+            override fun getOutline(view: View, outline: Outline) = outline.setOval(0, 0, view.width, view.height)
         }
         val iconFrame = FrameLayout(activity).apply {
             outlineProvider = roundCorners

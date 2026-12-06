@@ -44,8 +44,8 @@ Release notes: [0.10.0](docs/release-notes/0.10.0.md).
 
 ## Android (next version, not released)
 
-- Changed: the new logo from the Windows app, a rainbow neon sound wave running into a play button, for the
-  app icon, the opening animation, the widget and the top of Home. The light theme has its own version.
+- Changed: the new logo from the Windows app, a gold play button on a green coin with gold rings, for the
+  app icon, the opening animation, the widget and the top of Home.
 - Changed: the seven colour themes of the Windows app: Ocean Glow, Aurora Dream, Royal Purple, Golden
   Horizon, Midnight Glass, Neon Spectrum and Crystal Light. A theme you chose before moves to the nearest
   new one.
@@ -127,10 +127,9 @@ A feasibility prototype only, with no version planned yet
   or animation shows (a click opens the Playing page), and a player bar along the bottom of every page but
   Playing, which shows the video alone. Home opens with a greeting, Play now and View library, then
   Continue watching, Recently played, Recently added and the search. The playlist buttons sit in tidy rows.
-- Changed: a new logo, a rainbow neon sound wave running into a play button, for the app, the side bar, the
-  taskbar and the installer. Crystal Light has its own version, with the name in dark letters.
-  The icon fills its square, comes in every size Windows uses, and the logos stay sharp when Windows
-  scales the display to 125% or 150%.
+- Changed: a new logo, a gold play button on a green coin with gold rings, for the app, the side bar (with
+  the name beside it), Home's banner, the taskbar and the installer. The icon comes in every size Windows
+  uses, and the logos stay sharp when Windows scales the display to 125% or 150%.
 - Fixed: changing the volume between 100% and 200% follows smoothly, without the sound stopping or
   catching; only the first move past 100% takes a moment.
 - Fixed: Settings → Privacy's buttons had their names cut off at the top and bottom.

@@ -38,7 +38,7 @@ CONTINUE_LIMIT = 8
 RECENT_LIMIT = 8
 ADDED_LIMIT = 12
 ADDED_SIDE = 132  # Recently added covers (0.12)
-BANNER_LOGO = 170  # the banner logo's width: about 130 px tall, inside the banner's padding
+BANNER_LOGO = 124  # the coin, as tall as the banner has room for inside its padding (0.12)
 CARD_THUMB = QSize(192, 108)
 
 SHORTCUTS = (
@@ -417,7 +417,7 @@ class HomePage(QWidget):
         return panel
 
     def refresh_theme(self) -> None:
-        self.banner_logo.setPixmap(brand_logo(self._logo_icon, BANNER_LOGO))  # light themes have their own
+        self.banner_logo.setPixmap(brand_logo(self._logo_icon, BANNER_LOGO))
         icon = glyph_icon("drop", theme.CYAN, theme.TEXT_DISABLED, size=48)
         if self._drop_icon is not None and icon is not None:
             self._drop_icon.setPixmap(icon.pixmap(QSize(40, 40)))

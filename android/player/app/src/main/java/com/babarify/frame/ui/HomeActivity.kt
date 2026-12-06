@@ -30,10 +30,6 @@ class HomeActivity : Activity() {
         setContentView(R.layout.activity_home)
         applySystemBarPadding(findViewById(R.id.homeRoot))
         findViewById<TextView>(R.id.homeTitle).brandColours()
-        // The light theme has its own logo, with the glow trimmed back for a pale page (0.12 branding).
-        if (ColourThemes.isLight(ColourThemes.current(com.babarify.frame.data.Preferences(this)))) {
-            findViewById<android.widget.ImageView>(R.id.homeLogo).setImageResource(R.drawable.brand_logo_light)
-        }
         AppIntro.playOnce(this)
         history = HistoryStore(this)
         library = LibraryStore(this)

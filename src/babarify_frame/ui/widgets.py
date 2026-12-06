@@ -267,14 +267,6 @@ def set_topmost(window: QWidget, enabled: bool) -> None:
 BRAND_DIR = Path(__file__).resolve().parent.parent / "resources" / "icons"
 
 
-def _brand_file(name: str) -> str:
-    """The light theme has its own version: a crisper glow, and the name in dark letters (0.12 branding)."""
-    from babarify_frame.ui import theme  # imported here: theme imports nothing from this module's callers
-
-    light = BRAND_DIR / f"{name}-light.png"
-    return str(light if theme.is_light() and light.is_file() else BRAND_DIR / f"{name}.png")
-
-
 def _screen_ratio() -> float:
     """Pixels per point on the main screen: 1.25 or 1.5 when Windows scales the display up."""
     screen = QGuiApplication.primaryScreen()
@@ -291,16 +283,9 @@ def _sharp(image: QPixmap, width: int) -> QPixmap:
 
 
 def brand_logo(fallback: QIcon, width: int) -> QPixmap:
-    """The neon mark, ``width`` points wide, for the theme on show; the app icon if the file is missing."""
-    image = QPixmap(_brand_file("babarify-logo"))
+    """The gold-and-green coin (0.12 branding), ``width`` points wide; the app icon if the file is missing.
+    One picture for every theme: the coin has its own colours and edge."""
+    image = QPixmap(str(BRAND_DIR / "babarify-logo.png"))
     if image.isNull():
         return fallback.pixmap(width, width)
-    return _sharp(image, width)
-
-
-def brand_wordmark(fallback: QIcon, width: int) -> QPixmap:
-    """The mark with "BABARIFY MEDIA PLAYER", ``width`` points wide, for the theme on show."""
-    image = QPixmap(_brand_file("babarify-wordmark"))
-    if image.isNull():
-        return brand_logo(fallback, width)
     return _sharp(image, width)
