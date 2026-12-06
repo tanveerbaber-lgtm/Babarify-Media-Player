@@ -94,10 +94,11 @@ from babarify_frame.ui.pages.tv import TvPage
 from babarify_frame.ui.report import ReportDialog
 from babarify_frame.ui.subtitles import SUBTITLE_FILTER
 from babarify_frame.ui.update_notice import UpdateBar, UpdateChecker, UpdateResult
-from babarify_frame.ui.widgets import brand_logo, brand_wordmark, format_time, glyph_icon, set_topmost
+from babarify_frame.ui.widgets import brand_logo, format_time, glyph_icon, set_topmost
 
 RAIL_WIDTH = 196  # the side bar (0.12 redesign)
 RAIL_FOLDED = 64  # folded: icons only
+RAIL_LOGO = 44  # the coin at the top of the side bar
 RAIL_TAB = QSize(18, 48)  # the arrow on the side bar's edge that folds and opens it
 PANEL_MIN_WIDTH = 1180  # narrower windows give the pages the Now Playing panel's room
 # The same types the library scans, so the Open dialog and the library always agree.
@@ -229,15 +230,32 @@ class MainWindow(QMainWindow):
         box = QVBoxLayout(content)
         box.setContentsMargins(theme.M, theme.L, theme.M, theme.M)
         box.setSpacing(2)
-        # The name in the new branding (0.12): the neon mark with "BABARIFY MEDIA PLAYER"; folded, the mark.
+        # The name (0.12 branding): the gold coin with "Babarify" and "Media Player" beside it, written by
+        # the app so they stay sharp and take the theme's colours; folded, the coin alone.
         self._brand_icon = icon
-        self._rail_wordmark = QLabel()
+        self._rail_wordmark = QWidget()
+        self._rail_wordmark.setObjectName("seeThrough")
         self._rail_wordmark.setAccessibleName(PRODUCT_NAME)
         self._rail_wordmark.setToolTip(f"{PRODUCT_NAME} · {TAGLINE}")
+        brand = QHBoxLayout(self._rail_wordmark)
+        brand.setContentsMargins(theme.XS, 0, 0, 0)
+        brand.setSpacing(theme.S + 2)
+        self._rail_logo = QLabel()
+        self._rail_logo.setAccessibleName(f"{PRODUCT_NAME} logo")
+        brand.addWidget(self._rail_logo)
+        names = QVBoxLayout()
+        names.setSpacing(0)
+        name = QLabel("Babarify")
+        name.setObjectName("railBrand")
+        kind = QLabel("Media Player")
+        kind.setObjectName("caption")
+        names.addWidget(name)
+        names.addWidget(kind)
+        brand.addLayout(names, stretch=1)
         self._rail_mark = QLabel()
         self._rail_mark.setAccessibleName(PRODUCT_NAME)
         self._rail_mark.hide()
-        box.addWidget(self._rail_wordmark, alignment=Qt.AlignmentFlag.AlignHCenter)
+        box.addWidget(self._rail_wordmark)
         box.addWidget(self._rail_mark, alignment=Qt.AlignmentFlag.AlignHCenter)
         self._draw_rail_brand()
         self._rail_texts: list[QWidget] = []
@@ -354,9 +372,9 @@ class MainWindow(QMainWindow):
         tab.raise_()
 
     def _draw_rail_brand(self) -> None:
-        """The side bar's logo, in the version for the theme on show (light themes have their own)."""
-        self._rail_wordmark.setPixmap(brand_wordmark(self._brand_icon, RAIL_WIDTH - 2 * theme.M - 8))
-        self._rail_mark.setPixmap(brand_logo(self._brand_icon, RAIL_FOLDED - 18))
+        """The side bar's coin, open and folded."""
+        self._rail_logo.setPixmap(brand_logo(self._brand_icon, RAIL_LOGO))
+        self._rail_mark.setPixmap(brand_logo(self._brand_icon, RAIL_LOGO))
 
     def _rail_section(self, text: str) -> QLabel:
         label = QLabel(text)

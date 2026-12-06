@@ -91,12 +91,8 @@ def test_branding_and_home_page(window: MainWindow) -> None:
     assert not window.windowIcon().isNull()
     assert window.current_page() is window.home
     assert window.nav_home.isChecked()
-    names = {
-        label.accessibleName()
-        for label in window.findChildren(pages.home.QLabel)
-        if label.isVisibleTo(window)
-    }
-    assert PRODUCT_NAME in names  # the side bar's wordmark (0.12 branding)
+    brand = window._rail_wordmark  # the coin and the name, leading the side bar (0.12 branding)
+    assert brand.isVisibleTo(window) and brand.accessibleName() == PRODUCT_NAME
     assert TAGLINE in window._rail_wordmark.toolTip()
 
 

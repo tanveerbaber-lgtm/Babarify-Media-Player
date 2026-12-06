@@ -203,22 +203,32 @@ def test_music_videos_and_playlists_show_their_part_of_the_library(
 
 
 def test_the_name_and_logo_lead_the_side_bar(window: MainWindow) -> None:
-    """0.12 branding: the neon mark with "BABARIFY MEDIA PLAYER" leads the side bar; Home greets."""
+    """0.12 branding: the gold coin with "Babarify" and "Media Player" leads the side bar; Home greets."""
     assert window._rail_wordmark.accessibleName() == "Babarify Media Player"
-    assert window._rail_wordmark.pixmap() is not None and not window._rail_wordmark.pixmap().isNull()
+    logo = window._rail_logo.pixmap()
+    assert logo is not None and not logo.isNull()
+    texts = [label.text() for label in window._rail_wordmark.findChildren(QLabel)]
+    assert "Babarify" in texts and "Media Player" in texts
     assert window.windowTitle() == "Babarify Media Player"
     window.show_page(window.home)
     assert window.home.greeting.text() in ("Good Morning", "Good Afternoon", "Good Evening")
     assert window.home.banner_logo.pixmap() is not None and not window.home.banner_logo.pixmap().isNull()
 
 
-def test_light_themes_get_the_light_logos(window: MainWindow) -> None:
-    from babarify_frame.ui import widgets
+def test_the_banner_coin_fits_in_the_banner(window: MainWindow) -> None:
+    """0.12: the coin is as tall as it is wide; at the old logo's width it was cut off top and bottom."""
+    window.show_page(window.home)
+    label = window.home.banner_logo
+    picture = label.pixmap().deviceIndependentSize()
+    assert picture.height() <= label.contentsRect().height() + 1
 
+
+def test_one_coin_serves_every_theme(window: MainWindow) -> None:
+    """0.12: the coin has its own colours and edge, so light themes no longer need their own logo."""
     choose(window, "light")
-    assert widgets._brand_file("babarify-wordmark").endswith("babarify-wordmark-light.png")
+    light = window._rail_logo.pixmap().toImage()
     choose(window, "ocean")
-    assert widgets._brand_file("babarify-wordmark").endswith("babarify-wordmark.png")
+    assert window._rail_logo.pixmap().toImage() == light
 
 
 def test_your_library_opens_and_closes(window: MainWindow, tmp_path: Path) -> None:
